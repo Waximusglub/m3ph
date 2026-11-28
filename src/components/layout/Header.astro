@@ -1,0 +1,28 @@
+---
+---
+
+<div class="w-full flex justify-center sm:justify-between  py-3 px-6">
+    <div class="hidden sm:block">
+        <p id="dimensions" class="font-mono text-[12px] text-muted tabular-nums"></p>
+    </div>
+    <div class="flex justify-center items-center">
+        <h1 class="font-display text-4xl sm:text-6xl md:text-7xl text-text-primary tracking-[-10%] font-semibold">
+            M3ph
+        </h1>
+    </div>
+    <div class="hidden sm:block">
+        <a href="https://github.com/Waximusglub" target="_blank" rel="noopener noreferrer" class=" font-mono text-[12px] text-muted hover:font-bold hover:text-text-secondary transition-all duration-300">Github</a>
+    </div>
+</div>
+
+<script>
+    const dim = document.getElementById("dimensions");
+
+    function updateDimensions() {
+        if (!dim) return;
+        dim.textContent = `${window.innerWidth}x${window.innerHeight}px`;
+    }
+
+    updateDimensions();
+    window.addEventListener("resize", updateDimensions);
+</script>

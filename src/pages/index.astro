@@ -1,14 +1,31 @@
 ---
+import Layout from "../layouts/Layout.astro";
 
-import Layout from '../layouts/Layout.astro';
-
-import DropFile from '../components/ui/DropFile.astro';
-
+import DropFile from "../components/ui/DropFile.astro";
+import Header from "../components/layout/Header.astro";
 ---
-
 <Layout>
-	<div class="flex justify-center items-center">
-		<p class="font-display text-8xl tracking-[-10%] font-semibold">m3ph</p>
+
+	<div
+		id="drop-overlay"
+		class="fixed inset-0 -z-10 pointer-events-none"
+	>
+		<video
+			autoplay
+			muted
+			loop
+			playsinline
+			preload="auto"
+			aria-hidden="true"
+			class="w-full h-full object-cover"
+		>
+			<source src="bg.webm" type="video/webm" />
+		</video>
 	</div>
-	<DropFile/>
+
+
+	<div class="relative z-10">
+		<Header />
+		<DropFile />
+	</div>
 </Layout>

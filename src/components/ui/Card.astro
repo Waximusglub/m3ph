@@ -1,0 +1,16 @@
+---
+interface CardProps {
+    width?: string;
+    height?: string;
+    title: string;
+    subtitle?: string;
+    image?: string;
+}
+const { width='24rem', height='16rem', title='Card', subtitle, image } = Astro.props;
+---
+
+<div class=`w-[${width}] h-[${height}] flex justify-center items-center flex-col rounded-2xl backdrop-blur-md`>
+    <h3 class="font-display text-[24px] text-primary">{title}</h3>
+    <p class="font-mono text-[12px] text-muted">{subtitle}</p>
+    <img src={image} alt="" class="py-9" />
+</div>

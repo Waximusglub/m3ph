@@ -1,31 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
-import DropFile from "../components/ui/DropFile.astro";
+import Card from "../components/ui/Card.astro";
 import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import Background from "../components/layout/Background.astro";
 ---
 <Layout>
+  <main class="grid grid-rows-[5rem_1fr_2rem] min-h-svh py-12 px-18">
+    <Header/>
 
-	<div
-		id="drop-overlay"
-		class="fixed inset-0 -z-10 pointer-events-none"
-	>
-		<video
-			autoplay
-			muted
-			loop
-			playsinline
-			preload="auto"
-			aria-hidden="true"
-			class="w-full h-full object-cover"
-		>
-			<source src="bg.webm" type="video/webm" />
-		</video>
-	</div>
+    <section class="grid grid-cols-1 justify-items-center items-center">
+      <Card title="Drag and Drop" subtitle="We only accept image files up to 10mb" image="/favicon.ico"/>
+    </section>
 
-
-	<div class="relative z-10">
-		<Header />
-		<DropFile />
-	</div>
+    <Footer/>
+  </main>
+  <Background/>
 </Layout>

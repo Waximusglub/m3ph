@@ -17,14 +17,12 @@ import Background from "../components/layout/Background.astro";
 		<meta name="generator" content={Astro.generator} />
 		<title>m3ph</title>
 	</head>
-	<body>
-		<div class="grid grid-rows-[5rem_1fr_2rem] min-h-svh py-12 px-18 bg-url">
-			<Header />
-			<main class="grid grid-cols-1 justify-items-center items-center">
-				<slot />
-			</main>
-			<Footer />
-		</div>
+	<body class="grid grid-rows-[5rem_1fr_2rem] min-h-svh py-12 px-18 bg-url">
+		<Header />
+		<main class="grid grid-cols-1 justify-items-center items-center">
+			<slot />
+		</main>
+		<Footer />
 		<Background />
 	</body>
 </html>

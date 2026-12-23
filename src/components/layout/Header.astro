@@ -1,27 +1,12 @@
 ---
-const links = [
-  { label: "Project", href: "/project" },
-  { label: "Process", href: "/process" },
-  { label: "Information", href: "/information" },
-];
+
 ---
 
-<header class="w-full flex justify-between">
+<header class="w-full flex justify-center">
   <a
     href="/"
     class="font-display text-4xl sm:text-6xl md:text-7xl text-text-primary tracking-[-10%] font-semibold"
   >
     m3ph
   </a>
-
-  <nav class="flex justify-center items-center gap-4">
-    {links.map((link) => (
-      <a
-        href={link.href}
-        class="font-mono text-[12px] text-muted relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-muted hover:after:w-full after:transition-all after:duration-300"
-      >
-        {link.label}
-      </a>
-    ))}
-  </nav>
 </header>

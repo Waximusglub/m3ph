@@ -4,6 +4,7 @@ import "../styles/global.css";
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
 import Background from "../components/layout/Background.astro";
+import DragCard from "../components/ui/DragCard.astro"
 ---
 
 <!doctype html>
@@ -17,9 +18,9 @@ import Background from "../components/layout/Background.astro";
 		<meta name="generator" content={Astro.generator} />
 		<title>m3ph</title>
 	</head>
-	<body class="grid grid-rows-[5rem_1fr_2rem] min-h-svh py-12 px-18 bg-url">
+	<body class="grid grid-rows-[5rem_1fr_5rem] min-h-svh py-12 px-18 bg-url">
 		<Header />
-		<main class="grid grid-cols-1 justify-items-center items-center">
+		<main class="grid grid-cols-1 justify-items-center items-end">
 			<slot />
 		</main>
 		<Footer />

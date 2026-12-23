@@ -1,0 +1,55 @@
+---
+import {ImagePlus} from '@lucide/astro'
+---
+
+<div data-dropzone class="w-[18rem] max-w-full">
+    <label
+        data-area
+        class="h-[12rem] flex justify-center items-center flex-col rounded-2xl bg-surface hover:shadow-md transition-all duration-300"
+    >
+        <ImagePlus class='text-muted m-5' stroke-width={1} size={50}/>
+        <p class="text-text-secondary font-display text-xl">Drag & drop files</p>
+        <p class="text-muted font-mono text-xs">Image files up to 5 mb</p>
+        <input data-input type="file" accept="image/*" multiple class="sr-only" />
+    </label>
+
+    <div data-overlay class="fixed inset-0 z-50 hidden data-[visible=true]:flex justify-center items-center">
+        <div class="w-full h-full flex justify-center items-center">
+            <img src="/meph.jpg" alt="">
+        </div>
+    </div> 
+</div>
+
+<script>
+    const MAX_SIZE = 5 * 1024 * 1024; // 5 MB
+
+    document.querySelectorAll<HTMLElement>("[data-dropzone]").forEach((root) => {
+        const overlay = root.querySelector<HTMLElement>("[data-overlay]")!;
+        const input = root.querySelector<HTMLInputElement>("[data-input]")!;
+
+        const hasFiles = (e: DragEvent) => e.dataTransfer?.types.includes("Files");
+
+        window.addEventListener("dragenter", (e) => {
+            if (hasFiles(e)) overlay.dataset.visible = "true";
+        });
+
+        window.addEventListener("dragover", (e) => {
+            if (hasFiles(e)) e.preventDefault();
+        });
+
+        overlay.addEventListener("dragleave", () => {
+            overlay.dataset.visible = "false";
+        });
+
+        window.addEventListener("drop", (e) => {
+            if (!hasFiles(e)) return;
+            e.preventDefault();
+            overlay.dataset.visible = "false";
+
+        });
+
+        input.addEventListener("change", () => {
+            input.value = "";
+        });
+    });
+</script>

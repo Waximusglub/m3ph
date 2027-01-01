@@ -1,5 +1,4 @@
 export function cleanJpeg(bytes: Uint8Array): Blob {
-    // 1. Preparar
     const view = new DataView(bytes.buffer);
     const parts: BlobPart[] = [bytes.slice(0, 2)];
 
